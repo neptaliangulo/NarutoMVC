@@ -1,0 +1,207 @@
+@model NarutoMVC.Models.NarutoCharacter
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container-fluid px-3 px-md-4 py-4">
+
+    <div class="mb-4">
+        <a asp-action="Index" class="btn-db-outline" style="font-size:0.75rem;">← Volver</a>
+    </div>
+
+    <div class="detail-panel">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                @if (!string.IsNullOrEmpty(Model.FirstImage))
+                {
+                    <img src="@Model.FirstImage" alt="@Model.Name" class="detail-img" />
+                }
+                else
+                {
+                    <div class="card-char-placeholder" style="height:400px; border-radius:6px; font-size:3rem;">✦</div>
+                }
+
+                @if (Model.Images.Count > 1)
+                {
+                    <div class="d-flex flex-wrap gap-1 mt-2">
+                        @foreach (var img in Model.Images.Skip(1).Take(5))
+                        {
+                            <img src="@img" alt="" style="width:54px;height:54px;object-fit:cover;border-radius:4px;border:1px solid rgba(255,255,255,0.08);filter:brightness(0.85);cursor:pointer;"
+                                 onclick="document.querySelector('.detail-img').src=this.src" />
+                        }
+                    </div>
+                }
+
+                @if (Model.VoiceActors != null)
+                {
+                    <div class="mt-4">
+                        <div class="section-label">Voces</div>
+                        @if (Model.VoiceActors.Japanese?.Count > 0)
+                        {
+                            <div class="stat-row">
+                                <span class="stat-label">JP</span>
+                                <span class="stat-value">@string.Join(", ", Model.VoiceActors.Japanese)</span>
+                            </div>
+                        }
+                        @if (Model.VoiceActors.English?.Count > 0)
+                        {
+                            <div class="stat-row">
+                                <span class="stat-label">EN</span>
+                                <span class="stat-value">@string.Join(", ", Model.VoiceActors.English)</span>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="col-md-8">
+                <h1 class="detail-name">@Model.Name</h1>
+
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    @if (!string.IsNullOrEmpty(Model.Clan))
+                    {
+                        <span class="badge-race">@Model.Clan</span>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.MainAffiliation))
+                    {
+                        <span class="badge-affiliation">@Model.MainAffiliation</span>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Personal?.Status))
+                    {
+                        <span class="badge-affiliation" style="color:@(Model.Personal.Status == "Deceased" ? "#c04040" : "var(--n-gold)");">
+                            @Model.Personal.Status
+                        </span>
+                    }
+                </div>
+
+                @if (Model.Personal != null)
+                {
+                    <div class="section-label mb-2">Información</div>
+                    @if (!string.IsNullOrEmpty(Model.Personal.Sex))
+                    {
+                        <div class="stat-row">
+                            <span class="stat-label">Género</span>
+                            <span class="stat-value">@Model.Personal.Sex</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Personal.Birthdate))
+                    {
+                        <div class="stat-row">
+                            <span class="stat-label">Cumpleaños</span>
+                            <span class="stat-value">@Model.Personal.Birthdate</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Personal.BloodType))
+                    {
+                        <div class="stat-row">
+                            <span class="stat-label">Tipo de sangre</span>
+                            <span class="stat-value">@Model.Personal.BloodType</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Personal.Height))
+                    {
+                        <div class="stat-row">
+                            <span class="stat-label">Altura</span>
+                            <span class="stat-value">@Model.Personal.Height</span>
+                        </div>
+                    }
+                    @if (Model.Personal.Occupation?.Count > 0)
+                    {
+                        <div class="stat-row">
+                            <span class="stat-label">Ocupación</span>
+                            <span class="stat-value">@string.Join(", ", Model.Personal.Occupation)</span>
+                        </div>
+                    }
+                    @if (Model.Personal.Team?.Count > 0)
+                    {
+                        <div class="stat-row">
+                            <span class="stat-label">Equipo</span>
+                            <span class="stat-value">@string.Join(", ", Model.Personal.Team)</span>
+                        </div>
+                    }
+                    @if (Model.Personal.Classification?.Count > 0)
+                    {
+                        <div class="stat-row">
+                            <span class="stat-label">Clasificación</span>
+                            <span class="stat-value">@string.Join(", ", Model.Personal.Classification)</span>
+                        </div>
+                    }
+                }
+
+                @if (Model.Debut != null && (!string.IsNullOrEmpty(Model.Debut.Anime) || !string.IsNullOrEmpty(Model.Debut.Manga)))
+                {
+                    <div class="section-label mt-4 mb-2">Debut</div>
+                    @if (!string.IsNullOrEmpty(Model.Debut.Anime))
+                    {
+                        <div class="stat-row">
+                            <span class="stat-label">Anime</span>
+                            <span class="stat-value">@Model.Debut.Anime</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Debut.Manga))
+                    {
+                        <div class="stat-row">
+                            <span class="stat-label">Manga</span>
+                            <span class="stat-value">@Model.Debut.Manga</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Debut.AppearsIn))
+                    {
+                        <div class="stat-row">
+                            <span class="stat-label">Aparece en</span>
+                            <span class="stat-value">@Model.Debut.AppearsIn</span>
+                        </div>
+                    }
+                }
+
+                @if ((Model.Personal?.KekkeiGenkai?.Count > 0) || Model.NatureType.Count > 0)
+                {
+                    <div class="section-label mt-4 mb-2">Chakra & Habilidades</div>
+                    @if (Model.Personal?.KekkeiGenkai?.Count > 0)
+                    {
+                        <div class="stat-row">
+                            <span class="stat-label">Kekkei Genkai</span>
+                            <span class="stat-value" style="color:var(--n-gold)">@string.Join(", ", Model.Personal.KekkeiGenkai)</span>
+                        </div>
+                    }
+                    @if (Model.NatureType.Count > 0)
+                    {
+                        <div class="stat-row">
+                            <span class="stat-label">Naturaleza</span>
+                            <span class="stat-value">@string.Join(", ", Model.NatureType)</span>
+                        </div>
+                    }
+                }
+
+                @if (Model.Jutsu.Count > 0)
+                {
+                    <div class="section-label mt-4 mb-2">Jutsus (@Model.Jutsu.Count)</div>
+                    <div class="d-flex flex-wrap gap-1">
+                        @foreach (var j in Model.Jutsu.Take(12))
+                        {
+                            <span class="badge-race" style="font-size:0.68rem;letter-spacing:0.5px;text-transform:none;font-weight:600;">@j</span>
+                        }
+                        @if (Model.Jutsu.Count > 12)
+                        {
+                            <span style="font-size:0.75rem;color:var(--n-muted);align-self:center;">+@(Model.Jutsu.Count - 12) más</span>
+                        }
+                    </div>
+                }
+
+                <div class="mt-4 pt-3" style="border-top: 1px solid rgba(255,255,255,0.06);">
+                    <form asp-controller="Favorites" asp-action="Add" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="characterId" value="@Model.Id" />
+                        <input type="hidden" name="characterName" value="@Model.Name" />
+                        <input type="hidden" name="characterImage" value="@Model.FirstImage" />
+                        <input type="hidden" name="characterRace" value="@Model.Clan" />
+                        <button type="submit" class="btn-db">★ Añadir a favoritos</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

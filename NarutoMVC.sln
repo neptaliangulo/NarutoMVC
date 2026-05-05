@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NarutoMVC", "NarutoMVC.csproj", "{06360ED7-B889-57D5-FD2A-930F1589BDCA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{06360ED7-B889-57D5-FD2A-930F1589BDCA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{06360ED7-B889-57D5-FD2A-930F1589BDCA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{06360ED7-B889-57D5-FD2A-930F1589BDCA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{06360ED7-B889-57D5-FD2A-930F1589BDCA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F3802C68-32DD-4F97-8583-FC81A53C9B81}
+	EndGlobalSection
+EndGlobal

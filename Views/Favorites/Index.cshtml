@@ -1,0 +1,70 @@
+@model IEnumerable<NarutoMVC.Models.Favorite>
+
+@{
+    ViewData["Title"] = "Favoritos";
+}
+
+<div class="container-fluid px-3 px-md-4 py-4">
+
+    <div class="mb-5">
+        <p class="hero-subtitle mb-1">Colección personal</p>
+        <h1 class="hero-title"><span>Mis</span> Favoritos</h1>
+        <hr class="n-divider mt-3" />
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <div class="empty-state-icon">★</div>
+            <p>No tienes personajes guardados todavía.</p>
+            <a asp-controller="Characters" asp-action="Index" class="btn-db mt-3">
+                Explorar personajes
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var fav in Model)
+            {
+                <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                    <div class="card-char">
+                        @if (!string.IsNullOrEmpty(fav.CharacterImage))
+                        {
+                            <img src="@fav.CharacterImage" alt="@fav.CharacterName" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="card-char-placeholder">✦</div>
+                        }
+                        <div class="card-body">
+                            <h5 class="card-title" title="@fav.CharacterName">@fav.CharacterName</h5>
+                            @if (!string.IsNullOrEmpty(fav.CharacterRace))
+                            {
+                                <span class="badge-race">@fav.CharacterRace</span>
+                            }
+                            <div style="font-size:0.7rem; color:var(--n-muted); letter-spacing:1px; margin-top:0.4rem;">
+                                @fav.AddedAt.ToString("dd/MM/yyyy")
+                            </div>
+                            <div class="mt-2 d-flex gap-2">
+                                <a asp-controller="Characters" asp-action="Detail"
+                                   asp-route-id="@fav.CharacterId"
+                                   class="btn-db" style="font-size:0.72rem;padding:4px 12px;flex:1;text-align:center;">
+                                    Ver
+                                </a>
+                                <form asp-controller="Favorites" asp-action="Remove"
+                                      asp-route-id="@fav.Id" method="post" style="margin:0;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-db-outline"
+                                            style="font-size:0.72rem;padding:4px 12px;border-color:rgba(180,40,40,0.4);color:#c04040;">
+                                        ✕
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

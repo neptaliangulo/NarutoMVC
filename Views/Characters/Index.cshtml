@@ -1,0 +1,91 @@
+@model IEnumerable<NarutoMVC.Models.NarutoCharacter>
+
+@{
+    ViewData["Title"] = "Personajes";
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+}
+
+<div class="container-fluid px-3 px-md-4 py-4">
+
+    <div class="mb-5">
+        <p class="hero-subtitle mb-1">Universo Shinobi</p>
+        <h1 class="hero-title"><span>Naruto</span> — Personajes</h1>
+        <hr class="n-divider mt-3" />
+    </div>
+
+    <div class="mb-4">
+        <input type="text" id="searchInput" placeholder="Buscar personaje..."
+               class="db-search" oninput="filterCards()" aria-label="Buscar personaje" />
+    </div>
+
+    <div class="row g-3" id="cardsContainer">
+        @foreach (var c in Model)
+        {
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2 card-item">
+                <div class="card-char">
+                    @if (!string.IsNullOrEmpty(c.FirstImage))
+                    {
+                        <img src="@c.FirstImage" alt="@c.Name" loading="lazy" />
+                    }
+                    else
+                    {
+                        <div class="card-char-placeholder">✦</div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title" title="@c.Name">@c.Name</h5>
+                        @if (!string.IsNullOrEmpty(c.Clan))
+                        {
+                            <span class="badge-race">@c.Clan</span>
+                        }
+                        else if (!string.IsNullOrEmpty(c.Personal?.Status))
+                        {
+                            <span class="badge-affiliation">@c.Personal.Status</span>
+                        }
+                        <div class="mt-2">
+                            <a asp-action="Detail" asp-route-id="@c.Id" class="btn-db" style="font-size:0.75rem; padding:5px 14px; width:100%; text-align:center;">
+                                Ver ficha
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <nav aria-label="Paginación" class="mt-5 d-flex justify-content-center">
+        <ul class="pagination gap-1">
+            @if (currentPage > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)" style="border-radius:4px;">←</a>
+                </li>
+            }
+            @for (int i = Math.Max(1, currentPage - 2); i <= Math.Min(totalPages, currentPage + 2); i++)
+            {
+                <li class="page-item @(i == currentPage ? "active" : string.Empty)">
+                    <a class="page-link" asp-action="Index" asp-route-page="@i" style="border-radius:4px;">@i</a>
+                </li>
+            }
+            @if (currentPage < totalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)" style="border-radius:4px;">→</a>
+                </li>
+            }
+        </ul>
+    </nav>
+
+</div>
+
+@section Scripts {
+<script>
+    function filterCards() {
+        const q = document.getElementById('searchInput').value.toLowerCase();
+        document.querySelectorAll('.card-item').forEach(card => {
+            const name = card.querySelector('.card-title').textContent.toLowerCase();
+            card.style.display = name.includes(q) ? '' : 'none';
+        });
+    }
+</script>
+}
